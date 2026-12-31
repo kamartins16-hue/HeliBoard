@@ -65,6 +65,7 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
         const val THEME_PINK = "pink"
         const val THEME_SAND = "sand"
         const val THEME_VIOLETTE = "violette"
+        const val THEME_KBOARD = "kboard"
         fun getAvailableDefaultColors(prefs: SharedPreferences, isNight: Boolean) = listOfNotNull(
             if (!isNight) THEME_LIGHT else null, THEME_DARK,
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) THEME_DYNAMIC else null,
@@ -80,7 +81,8 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
             if (!isNight) THEME_PINK else null,
             THEME_OCEAN,
             if (!isNight) THEME_SAND else null,
-            THEME_VIOLETTE
+            THEME_VIOLETTE,
+            THEME_KBOARD
         )
         val STYLES = arrayOf(STYLE_MATERIAL, STYLE_HOLO, STYLE_ROUNDED)
 
@@ -334,6 +336,18 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
                     Color.rgb(150, 150, 216),
                     Color.WHITE,
                     Color.WHITE,
+                    keyboardBackground = backgroundImage
+                )
+                THEME_KBOARD -> DefaultColors(
+                    themeStyle,
+                    hasBorders,
+                    "#22d3ee".toColorInt(), // accent: azul-ciano
+                    "#16222b".toColorInt(), // background: grafite
+                    "#243746".toColorInt(), // keys
+                    "#1b2c3a".toColorInt(), // functional keys
+                    "#243746".toColorInt(), // spacebar
+                    "#e6f7ff".toColorInt(), // key text
+                    "#7dd3fc".toColorInt(), // hint text
                     keyboardBackground = backgroundImage
                 )
                 else -> { // user-defined theme
